@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: eduwifi-watchdog\n"
 "Report-Msgid-Bugs-To: https://github.com/eduardomillan/eduwifi-watchdog/"
 "issues\n"
-"POT-Creation-Date: 2026-10-28 18:33+0100\n"
+"POT-Creation-Date: 2026-12-08 06:59+0100\n"
 "PO-Revision-Date: 2026-10-28 19:00+0100\n"
 "Last-Translator: Eduardo Millán\n"
 "Language-Team: Bulgarian\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: ../eduwifi-watchdog.sh:62
+#: ../eduwifi-watchdog.sh:67
 msgid ""
 "Usage: %s [command] [options]\n"
 "\n"
@@ -66,308 +66,319 @@ msgstr ""
 "\n"
 "Конфигурация: %s"
 
-#: ../eduwifi-watchdog.sh:104 ../eduwifi-watchdog.sh:237
+#: ../eduwifi-watchdog.sh:109 ../eduwifi-watchdog.sh:299
 msgid "[dry-run] %s"
 msgstr "[симулация] %s"
 
-#: ../eduwifi-watchdog.sh:112
+#: ../eduwifi-watchdog.sh:117
 msgid "The \"%s\" command requires root: sudo %s %s"
 msgstr "Командата „%s“ изисква права на root: sudo %s %s"
 
-#: ../eduwifi-watchdog.sh:139
+#: ../eduwifi-watchdog.sh:144
 msgid "Wi-Fi radio is off"
 msgstr "Wi-Fi радиото е изключено"
 
-#: ../eduwifi-watchdog.sh:145
+#: ../eduwifi-watchdog.sh:150
 msgid "%s was disconnected manually"
 msgstr "%s е изключен ръчно"
 
-#: ../eduwifi-watchdog.sh:180
+#: ../eduwifi-watchdog.sh:185
 msgid "Latest kernel messages: %s"
 msgstr "Последни съобщения на ядрото: %s"
 
-#: ../eduwifi-watchdog.sh:186
+#: ../eduwifi-watchdog.sh:244
 msgid "Level 1: reconnecting %s with nmcli (no networks configured)"
 msgstr "Ниво 1: повторно свързване на %s с nmcli (няма зададени мрежи)"
 
-#: ../eduwifi-watchdog.sh:196
+#: ../eduwifi-watchdog.sh:251
+#, fuzzy
+msgid "Level 1: stable order: %s"
+msgstr "Ниво 3: софтуерно рестартиране на USB устройството %s"
+
+#: ../eduwifi-watchdog.sh:254
 msgid "Level 1: connecting %s to \"%s\""
 msgstr "Ниво 1: свързване на %s към „%s“"
 
-#: ../eduwifi-watchdog.sh:206
+#: ../eduwifi-watchdog.sh:268
 msgid "Level 2: no MODULE configured, skipping"
 msgstr "Ниво 2: няма зададен MODULE, пропуска се"
 
-#: ../eduwifi-watchdog.sh:209
+#: ../eduwifi-watchdog.sh:271
 msgid "Level 2: reloading kernel module %s"
 msgstr "Ниво 2: презареждане на модула на ядрото %s"
 
-#: ../eduwifi-watchdog.sh:212
+#: ../eduwifi-watchdog.sh:274
 msgid "modprobe -r %s failed"
 msgstr "modprobe -r %s не успя"
 
-#: ../eduwifi-watchdog.sh:217
+#: ../eduwifi-watchdog.sh:279
 msgid "modprobe %s failed"
 msgstr "modprobe %s не успя"
 
-#: ../eduwifi-watchdog.sh:227
+#: ../eduwifi-watchdog.sh:289
 msgid "Level 3: no USB_ID configured, skipping"
 msgstr "Ниво 3: няма зададен USB_ID, пропуска се"
 
-#: ../eduwifi-watchdog.sh:231
+#: ../eduwifi-watchdog.sh:293
 msgid "Level 3: USB device %s not found; it must be unplugged physically"
 msgstr ""
 "Ниво 3: USB устройството %s не е намерено; трябва да се изключи физически"
 
-#: ../eduwifi-watchdog.sh:234
+#: ../eduwifi-watchdog.sh:296
 msgid "Level 3: software USB reset of %s"
 msgstr "Ниво 3: софтуерно рестартиране на USB устройството %s"
 
-#: ../eduwifi-watchdog.sh:249
+#: ../eduwifi-watchdog.sh:311
 msgid "Must be run as root (or with --dry-run)"
 msgstr "Трябва да се изпълни като root (или с --dry-run)"
 
-#: ../eduwifi-watchdog.sh:255
+#: ../eduwifi-watchdog.sh:317
 msgid "Paused: %s. Run \"%s on\" to resume."
 msgstr "На пауза: %s. Изпълнете „%s on“, за да продължи."
 
-#: ../eduwifi-watchdog.sh:263
+#: ../eduwifi-watchdog.sh:325
 msgid "Wi-Fi OK, nothing to do"
 msgstr "Wi-Fi е наред, няма какво да се прави"
 
-#: ../eduwifi-watchdog.sh:269
+#: ../eduwifi-watchdog.sh:331
 msgid "Wi-Fi not responding (failure %s/%s), waiting for the next check"
 msgstr "Wi-Fi не отговаря (неуспех %s/%s), изчаква се следващата проверка"
 
-#: ../eduwifi-watchdog.sh:274
+#: ../eduwifi-watchdog.sh:336
 msgid "Recovered at level 1"
 msgstr "Възстановено на ниво 1"
 
-#: ../eduwifi-watchdog.sh:280
+#: ../eduwifi-watchdog.sh:342
 msgid ""
 "Limit reached (%s reloads/resets in the last hour); not acting until later"
 msgstr ""
 "Достигнат е лимитът (%s презареждания/рестартирания през последния час); "
 "няма да се предприемат действия до по-късно"
 
-#: ../eduwifi-watchdog.sh:285
+#: ../eduwifi-watchdog.sh:347
 msgid "Recovered at level 2 (module reload)"
 msgstr "Възстановено на ниво 2 (презареждане на модула)"
 
-#: ../eduwifi-watchdog.sh:288
+#: ../eduwifi-watchdog.sh:350
 msgid "Recovered at level 3 (USB reset)"
 msgstr "Възстановено на ниво 3 (рестартиране на USB)"
 
-#: ../eduwifi-watchdog.sh:291
+#: ../eduwifi-watchdog.sh:353
 msgid "Could not recover the Wi-Fi; the adapter must be unplugged physically"
 msgstr ""
 "Wi-Fi не можа да бъде възстановен; адаптерът трябва да се изключи физически"
 
-#: ../eduwifi-watchdog.sh:298
+#: ../eduwifi-watchdog.sh:360
 msgid "Interface:     %s (%s)"
 msgstr "Интерфейс:     %s (%s)"
 
-#: ../eduwifi-watchdog.sh:298
+#: ../eduwifi-watchdog.sh:360
 msgid "not present"
 msgstr "липсва"
 
-#: ../eduwifi-watchdog.sh:299
+#: ../eduwifi-watchdog.sh:361
 msgid "Wi-Fi radio:   %s"
 msgstr "Wi-Fi радио:   %s"
 
-#: ../eduwifi-watchdog.sh:301
+#: ../eduwifi-watchdog.sh:363
 msgid "Connectivity:  OK (gateway responds)"
 msgstr "Свързаност:    OK (шлюзът отговаря)"
 
-#: ../eduwifi-watchdog.sh:303
+#: ../eduwifi-watchdog.sh:365
 msgid "Connectivity:  NO RESPONSE"
 msgstr "Свързаност:    НЯМА ОТГОВОР"
 
-#: ../eduwifi-watchdog.sh:306
+#: ../eduwifi-watchdog.sh:368
 msgid "Watchdog:      PAUSED (%s)"
 msgstr "Наблюдател:    НА ПАУЗА (%s)"
 
-#: ../eduwifi-watchdog.sh:308
+#: ../eduwifi-watchdog.sh:370
 msgid "Watchdog:      active"
 msgstr "Наблюдател:    активен"
 
-#: ../eduwifi-watchdog.sh:310
+#: ../eduwifi-watchdog.sh:372
 msgid "Timer:         %s"
 msgstr "Таймер:        %s"
 
-#: ../eduwifi-watchdog.sh:311
+#: ../eduwifi-watchdog.sh:373
 msgid "Networks:      %s"
 msgstr "Мрежи:         %s"
 
-#: ../eduwifi-watchdog.sh:311
+#: ../eduwifi-watchdog.sh:373
 msgid "(chosen by NetworkManager)"
 msgstr "(избира ги NetworkManager)"
 
-#: ../eduwifi-watchdog.sh:312
+#: ../eduwifi-watchdog.sh:374
+#, fuzzy
+msgid "Selection:     %s"
+msgstr "Мрежи:         %s"
+
+#: ../eduwifi-watchdog.sh:375
 msgid "Module:        %s    USB: %s"
 msgstr "Модул:         %s    USB: %s"
 
-#: ../eduwifi-watchdog.sh:312
+#: ../eduwifi-watchdog.sh:375
 msgid "(none)"
 msgstr "(няма)"
 
-#: ../eduwifi-watchdog.sh:314
+#: ../eduwifi-watchdog.sh:377
 msgid "Latest events:"
 msgstr "Последни събития:"
 
-#: ../eduwifi-watchdog.sh:320
+#: ../eduwifi-watchdog.sh:383
 msgid ""
 "Disconnected manually by %s; the watchdog will not reconnect until \"on\""
 msgstr "Изключен ръчно от %s; наблюдателят няма да го свърже отново до „on“"
 
-#: ../eduwifi-watchdog.sh:325
+#: ../eduwifi-watchdog.sh:388
 msgid "Wi-Fi radio turned off by %s; it will not reconnect until \"on\""
 msgstr "Wi-Fi радиото е изключено от %s; няма да се свърже отново до „on“"
 
-#: ../eduwifi-watchdog.sh:329
+#: ../eduwifi-watchdog.sh:392
 msgid "Re-enabling Wi-Fi at the request of %s"
 msgstr "Повторно включване на Wi-Fi по искане на %s"
 
-#: ../eduwifi-watchdog.sh:338
+#: ../eduwifi-watchdog.sh:401
 msgid "Wi-Fi connected: %s"
 msgstr "Wi-Fi е свързан: %s"
 
-#: ../eduwifi-watchdog.sh:340
+#: ../eduwifi-watchdog.sh:403
 msgid "Wi-Fi is on but not connected yet; the watchdog will keep trying"
 msgstr ""
 "Wi-Fi е включен, но още не е свързан; наблюдателят ще продължи да опитва"
 
-#: ../eduwifi-watchdog.sh:349
+#: ../eduwifi-watchdog.sh:412
 msgid "The test needs MODULE set in %s"
 msgstr "Тестът изисква MODULE да е зададен в %s"
 
-#: ../eduwifi-watchdog.sh:353
+#: ../eduwifi-watchdog.sh:416
 msgid "Wi-Fi is paused by the user; run \"%s on\" first"
 msgstr "Wi-Fi е на пауза от потребителя; първо изпълнете „%s on“"
 
-#: ../eduwifi-watchdog.sh:357
+#: ../eduwifi-watchdog.sh:420
 msgid ""
 "Wi-Fi is not working right now; the test must start from a good connection"
 msgstr ""
 "В момента Wi-Fi не работи; тестът трябва да започне при работеща връзка"
 
-#: ../eduwifi-watchdog.sh:363
+#: ../eduwifi-watchdog.sh:426
 msgid "Test: unloading %s to simulate a hang. The Wi-Fi will drop."
 msgstr ""
 "Тест: разтоварване на %s, за да се симулира блокиране. Wi-Fi ще прекъсне."
 
-#: ../eduwifi-watchdog.sh:365
+#: ../eduwifi-watchdog.sh:428
 msgid "The timer is active: waiting up to %ss for it to recover on its own."
 msgstr "Таймерът е активен: изчакване до %s s, докато сам го възстанови."
 
-#: ../eduwifi-watchdog.sh:367
+#: ../eduwifi-watchdog.sh:430
 msgid "The timer is not active: running the recovery directly."
 msgstr "Таймерът не е активен: възстановяването се стартира директно."
 
-#: ../eduwifi-watchdog.sh:371
+#: ../eduwifi-watchdog.sh:434
 msgid "Test: simulating a hang (modprobe -r %s)"
 msgstr "Тест: симулиране на блокиране (modprobe -r %s)"
 
-#: ../eduwifi-watchdog.sh:373
+#: ../eduwifi-watchdog.sh:436
 msgid "Test: could not unload %s"
 msgstr "Тест: %s не можа да бъде разтоварен"
 
-#: ../eduwifi-watchdog.sh:391
+#: ../eduwifi-watchdog.sh:454
 msgid "Test passed: Wi-Fi recovered in %ss. %s"
 msgstr "Тестът е успешен: Wi-Fi е възстановен за %s s. %s"
 
-#: ../eduwifi-watchdog.sh:395
+#: ../eduwifi-watchdog.sh:458
 msgid "Test FAILED: no Wi-Fi after %ss; restoring the module manually"
 msgstr ""
 "Тестът е НЕУСПЕШЕН: няма Wi-Fi след %s s; модулът се възстановява ръчно"
 
-#: ../eduwifi-watchdog.sh:398
+#: ../eduwifi-watchdog.sh:461
 msgid "See: journalctl -t %s --since \"@%s\""
 msgstr "Вижте: journalctl -t %s --since \"@%s\""
 
-#: ../eduwifi-watchdog.sh:430
+#: ../eduwifi-watchdog.sh:493
 msgid "Watchdog paused: %s"
 msgstr "Наблюдателят е на пауза: %s"
 
-#: ../eduwifi-watchdog.sh:433
+#: ../eduwifi-watchdog.sh:496
 msgid "Wi-Fi connected to \"%s\". Watchdog active."
 msgstr "Wi-Fi е свързан към „%s“. Наблюдателят е активен."
 
-#: ../eduwifi-watchdog.sh:435
+#: ../eduwifi-watchdog.sh:498
 msgid "Wi-Fi not connected. The watchdog will try to recover it."
 msgstr "Wi-Fi не е свързан. Наблюдателят ще се опита да го възстанови."
 
-#: ../eduwifi-watchdog.sh:445 ../eduwifi-watchdog.sh:446
+#: ../eduwifi-watchdog.sh:508 ../eduwifi-watchdog.sh:509
 msgid "Wi-Fi status"
 msgstr "Състояние на Wi-Fi"
 
-#: ../eduwifi-watchdog.sh:454
+#: ../eduwifi-watchdog.sh:517
 msgid "Wi-Fi turned off. It will stay off until you turn it on again."
 msgstr "Wi-Fi е изключен. Ще остане изключен, докато не го включите отново."
 
-#: ../eduwifi-watchdog.sh:456
+#: ../eduwifi-watchdog.sh:519
 msgid "Could not turn the Wi-Fi off."
 msgstr "Wi-Fi не можа да бъде изключен."
 
-#: ../eduwifi-watchdog.sh:461
+#: ../eduwifi-watchdog.sh:524
 msgid "Turning the Wi-Fi on and connecting..."
 msgstr "Включване на Wi-Fi и свързване..."
 
-#: ../eduwifi-watchdog.sh:463
+#: ../eduwifi-watchdog.sh:526
 msgid "Wi-Fi connected to \"%s\"."
 msgstr "Wi-Fi е свързан към „%s“."
 
-#: ../eduwifi-watchdog.sh:465
+#: ../eduwifi-watchdog.sh:528
 msgid "The Wi-Fi is on but not connected yet. The watchdog will keep trying."
 msgstr ""
 "Wi-Fi е включен, но още не е свързан. Наблюдателят ще продължи да опитва."
 
-#: ../eduwifi-watchdog.sh:472
+#: ../eduwifi-watchdog.sh:535
 msgid "The Wi-Fi is paused. Use \"Turn Wi-Fi on\" instead."
 msgstr "Wi-Fi е на пауза. Използвайте „Включване на Wi-Fi“."
 
-#: ../eduwifi-watchdog.sh:475
+#: ../eduwifi-watchdog.sh:538
 msgid "Recovering the Wi-Fi. This may take up to a minute..."
 msgstr "Възстановяване на Wi-Fi. Може да отнеме до една минута..."
 
-#: ../eduwifi-watchdog.sh:479
+#: ../eduwifi-watchdog.sh:542
 msgid "Wi-Fi recovered."
 msgstr "Wi-Fi е възстановен."
 
-#: ../eduwifi-watchdog.sh:480
+#: ../eduwifi-watchdog.sh:543
 msgid "Recovery cancelled: administrator authorization is required."
 msgstr "Възстановяването е отменено: необходимо е разрешение от администратор."
 
-#: ../eduwifi-watchdog.sh:481
+#: ../eduwifi-watchdog.sh:544
 msgid "Could not recover the Wi-Fi. Unplug the adapter and plug it in again."
 msgstr ""
 "Wi-Fi не можа да бъде възстановен. Изключете адаптера и го включете отново."
 
-#: ../eduwifi-watchdog.sh:493 ../eduwifi-watchdog.sh:501
+#: ../eduwifi-watchdog.sh:556 ../eduwifi-watchdog.sh:564
 msgid "Show status and latest events"
 msgstr "Показване на състоянието и последните събития"
 
-#: ../eduwifi-watchdog.sh:494 ../eduwifi-watchdog.sh:502
+#: ../eduwifi-watchdog.sh:557 ../eduwifi-watchdog.sh:565
 msgid "Turn Wi-Fi off"
 msgstr "Изключване на Wi-Fi"
 
-#: ../eduwifi-watchdog.sh:495 ../eduwifi-watchdog.sh:503
+#: ../eduwifi-watchdog.sh:558 ../eduwifi-watchdog.sh:566
 msgid "Turn Wi-Fi on"
 msgstr "Включване на Wi-Fi"
 
-#: ../eduwifi-watchdog.sh:496 ../eduwifi-watchdog.sh:504
+#: ../eduwifi-watchdog.sh:559 ../eduwifi-watchdog.sh:567
 msgid "Recover now (asks for the password)"
 msgstr "Възстановяване сега (изисква парола)"
 
-#: ../eduwifi-watchdog.sh:499
+#: ../eduwifi-watchdog.sh:562
 msgid "Action"
 msgstr "Действие"
 
-#: ../eduwifi-watchdog.sh:506
+#: ../eduwifi-watchdog.sh:569
 msgid "No graphical session or dialog tool (kdialog or zenity) available."
 msgstr "Няма графична сесия или инструмент за диалози (kdialog или zenity)."
 
 #: ../install.sh:34
+#, fuzzy
 msgid ""
 "Usage: sudo %s [options]\n"
 "\n"
@@ -378,7 +389,11 @@ msgid ""
 "  --networks \"Net1,Net2\"   NetworkManager profiles to retry, comma-"
 "separated,\n"
 "                           in priority order (skips the networks question)\n"
-"  --uninstall              Remove the script, the systemd units, the menu "
+"  --selection MODE         How to choose among the networks: priority "
+"(order\n"
+"                           given) or stable (best signal, fewest recent "
+"drops)\n"
+"  --uninstall             Remove the script, the systemd units, the menu "
 "entry\n"
 "                           and the translations (keeps %s)\n"
 "  -h, --help               Show this help"
@@ -399,57 +414,66 @@ msgstr ""
 "                           и преводите (запазва %s)\n"
 "  -h, --help               Показва тази помощ"
 
-#: ../install.sh:62
+#: ../install.sh:69
 msgid "This installer requires root. Run it with: sudo %s"
 msgstr "Този инсталатор изисква права на root. Стартирайте го с: sudo %s"
 
-#: ../install.sh:73
+#: ../install.sh:80
 msgid ""
 "Uninstalled. The configuration %s was kept (delete it manually if you want)."
 msgstr ""
 "Деинсталирано. Конфигурацията %s е запазена (изтрийте я ръчно, ако желаете)."
 
-#: ../install.sh:103
+#: ../install.sh:110
 msgid "== eduwifi-watchdog configuration =="
 msgstr "== Конфигурация на eduwifi-watchdog =="
 
-#: ../install.sh:104
+#: ../install.sh:111
 msgid "Wi-Fi interface"
 msgstr "Wi-Fi интерфейс"
 
-#: ../install.sh:105
+#: ../install.sh:112
 msgid "Kernel module to reload (empty = none)"
 msgstr "Модул на ядрото за презареждане (празно = няма)"
 
-#: ../install.sh:106
+#: ../install.sh:113
 msgid "USB adapter ID vendor:product (empty = no USB reset)"
 msgstr ""
 "USB идентификатор на адаптера производител:продукт (празно = без "
 "рестартиране на USB)"
 
-#: ../install.sh:109
+#: ../install.sh:116
 msgid "Wi-Fi networks saved in NetworkManager:"
 msgstr "Wi-Fi мрежи, запазени в NetworkManager:"
 
-#: ../install.sh:114
+#: ../install.sh:121
 msgid "Networks to retry, comma-separated, in priority order"
 msgstr "Мрежи за повторни опити, разделени със запетаи, по ред на приоритет"
 
-#: ../install.sh:123
+#: ../install.sh:130
 msgid "Warning: \"%s\" is not a NetworkManager profile"
 msgstr "Внимание: „%s“ не е профил на NetworkManager"
 
-#: ../install.sh:156
+#: ../install.sh:139
+msgid ""
+"Network choice: priority (order above) or stable (best signal, fewest drops)"
+msgstr ""
+
+#: ../install.sh:143
+msgid "Warning: unknown choice \"%s\"; using priority"
+msgstr ""
+
+#: ../install.sh:175
 msgid ""
 "Warning: msgfmt not found (package gettext); installed without translations."
 msgstr ""
 "Внимание: msgfmt не е намерен (пакет gettext); инсталирано без преводи."
 
-#: ../install.sh:164
+#: ../install.sh:183
 msgid "Configuration saved to %s:"
 msgstr "Конфигурацията е запазена в %s:"
 
-#: ../install.sh:169
+#: ../install.sh:188
 msgid ""
 "Menu entry: \"Wi-Fi watchdog\" (right-click it for quick actions).\n"
 "\n"

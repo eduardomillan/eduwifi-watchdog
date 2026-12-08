@@ -15,12 +15,17 @@ USB_ID=""               # vendor:product of the USB adapter (empty = no USB rese
 FAILS_NEEDED=2          # consecutive failed checks before acting
 MAX_HARD_PER_HOUR=3     # max module reloads / USB resets per hour
 CONNECT_TIMEOUT=30      # seconds to wait for each connection attempt
+SELECTION=priority      # priority: order of NETWORKS; stable: best signal and fewest recent drops
 STATE_DIR=/run/eduwifi-watchdog
 
 if [ -r "$CONF" ]; then
     # shellcheck source=/dev/null
     . "$CONF"
 fi
+case "$SELECTION" in
+    priority|stable) ;;
+    *) SELECTION=priority ;;   # unknown value: fall back to the default
+esac
 
 # --- Translations (gettext) ---
 # Messages shown to the user are translated; journal entries always stay in English.
@@ -180,8 +185,61 @@ save_dmesg() {
     log 'Latest kernel messages: %s' "$(journalctl -k -n 300 --no-pager 2>/dev/null | grep -iE "${pattern%%_*}|$IFACE" | grep -v UFW | tail -5 | tr '\n' '|')"
 }
 
+trim() {
+    sed 's/^[[:space:]]*//; s/[[:space:]]*$//' <<< "$1"
+}
+
+# record_attempt ok|fail NETWORK: remembers connection attempts for the stable selection.
+# Only the last 24 hours are kept.
+record_attempt() {
+    [ "$DRY_RUN" -eq 1 ] && return 0
+    mkdir -p "$STATE_DIR" 2>/dev/null
+    local cutoff=$(( $(date +%s) - 86400 ))
+    printf '%s\t%s\t%s\n' "$(date +%s)" "$2" "$1" >> "$STATE_DIR/reconnects"
+    awk -F'\t' -v c="$cutoff" '$1 >= c' "$STATE_DIR/reconnects" > "$STATE_DIR/reconnects.tmp" && mv "$STATE_DIR/reconnects.tmp" "$STATE_DIR/reconnects"
+}
+
+# stability_penalty NETWORK: recent trouble with a network (last 24 hours).
+# A failed attempt counts 2, a successful recovery 1.
+stability_penalty() {
+    [ -f "$STATE_DIR/reconnects" ] || { echo 0; return; }
+    awk -F'\t' -v c="$(( $(date +%s) - 86400 ))" -v n="$1" \
+        '$1 >= c && $2 == n { p += ($3 == "fail") ? 2 : 1 } END { print p + 0 }' "$STATE_DIR/reconnects"
+}
+
+# Prints the configured networks, one per line, in the order to try them.
+# priority: as written in NETWORKS. stable: strongest signal first, each dropped
+# 10 points per recent trouble (see stability_penalty); networks not in range go last.
+ordered_networks() {
+    local net i=0 ssid scan sig pen score
+    local -a nets
+    IFS=',' read -ra nets <<< "$NETWORKS"
+    if [ "$SELECTION" != stable ]; then
+        for net in "${nets[@]}"; do
+            net=$(trim "$net")
+            [ -n "$net" ] && echo "$net"
+        done
+        return 0
+    fi
+    scan=$(nmcli -t -f SSID,SIGNAL device wifi list ifname "$IFACE" --rescan auto 2>/dev/null)
+    for net in "${nets[@]}"; do
+        net=$(trim "$net")
+        [ -n "$net" ] || continue
+        ssid=$(nmcli -g 802-11-wireless.ssid connection show id "$net" 2>/dev/null)
+        # Best signal of the network's SSID among the scanned access points (colons are escaped in -t output)
+        sig=$(awk -F: -v s="$ssid" '
+            { level = $NF; name = $0; sub(/:[^:]*$/, "", name); gsub(/\\:/, ":", name)
+              if (s != "" && name == s && level + 0 > m) m = level + 0 }
+            END { print m + 0 }' <<< "$scan")
+        pen=$(stability_penalty "$net")
+        if [ "$sig" -gt 0 ]; then score=$(( sig - 10 * pen )); else score=$(( -1000 - pen )); fi
+        printf '%s\t%s\t%s\n' "$score" "$i" "$net"
+        i=$((i + 1))
+    done | sort -t$'\t' -k1,1nr -k2,2n | cut -f3-
+}
+
 level1_reconnect() {
-    local net nets
+    local net order
     if [ -z "$NETWORKS" ]; then
         log 'Level 1: reconnecting %s with nmcli (no networks configured)' "$IFACE"
         run nmcli device connect "$IFACE" >/dev/null 2>&1
@@ -189,15 +247,19 @@ level1_reconnect() {
         wait_ok "$CONNECT_TIMEOUT"
         return
     fi
-    IFS=',' read -ra nets <<< "$NETWORKS"
-    for net in "${nets[@]}"; do
-        net=$(echo "$net" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
+    order=$(ordered_networks)
+    [ "$SELECTION" = stable ] && log 'Level 1: stable order: %s' "$(paste -sd, - <<< "$order")"
+    while IFS= read -r net; do
         [ -n "$net" ] || continue
         log 'Level 1: connecting %s to "%s"' "$IFACE" "$net"
         run nmcli --wait "$CONNECT_TIMEOUT" connection up id "$net" ifname "$IFACE" >/dev/null 2>&1
         [ "$DRY_RUN" -eq 1 ] && continue
-        wait_ok 10 && return 0
-    done
+        if wait_ok 10; then
+            record_attempt ok "$net"
+            return 0
+        fi
+        record_attempt fail "$net"
+    done <<< "$order"
     return 1
 }
 
@@ -309,6 +371,7 @@ cmd_status() {
     fi
     say 'Timer:         %s' "$(systemctl is-active "$PROG.timer" 2>/dev/null)"
     say 'Networks:      %s' "${NETWORKS:-$(gettext '(chosen by NetworkManager)')}"
+    say 'Selection:     %s' "$SELECTION"
     say 'Module:        %s    USB: %s' "${MODULE:-$(gettext '(none)')}" "${USB_ID:-$(gettext '(none)')}"
     echo
     say 'Latest events:'

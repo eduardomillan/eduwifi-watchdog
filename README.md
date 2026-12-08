@@ -8,6 +8,35 @@ don't have to get up and replug the USB dongle.
 It was written for a Realtek RTL88x2BU USB adapter (`0bda:b812`, kernel driver `rtw88_8822bu`),
 but everything is configurable, so it should work with any adapter managed by NetworkManager.
 
+## Table of contents
+
+- [How it works](#how-it-works)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Choosing the networks to watch](#choosing-the-networks-to-watch)
+  - [1. Make sure each network is saved in NetworkManager](#1-make-sure-each-network-is-saved-in-networkmanager)
+  - [2. Use the NetworkManager profile name, not necessarily the SSID](#2-use-the-networkmanager-profile-name-not-necessarily-the-ssid)
+  - [3. Give them to the installer](#3-give-them-to-the-installer)
+  - [4. Change them later](#4-change-them-later)
+  - [5. Choose how the watchdog picks among them](#5-choose-how-the-watchdog-picks-among-them)
+- [Configuration](#configuration)
+- [Usage](#usage)
+  - [Desktop menu entry](#desktop-menu-entry)
+  - [How the watchdog knows you disconnected on purpose](#how-the-watchdog-knows-you-disconnected-on-purpose)
+  - [Verifying that recovery really works](#verifying-that-recovery-really-works)
+  - [Logs](#logs)
+- [Translations](#translations)
+  - [How it is organised](#how-it-is-organised)
+  - [Adding or improving a translation](#adding-or-improving-a-translation)
+- [Testing](#testing)
+  - [Without root and without touching the connection](#without-root-and-without-touching-the-connection)
+  - [On a real installation](#on-a-real-installation)
+  - [Translations](#translations-1)
+- [Uninstallation](#uninstallation)
+- [Tip for Realtek rtw88 adapters](#tip-for-realtek-rtw88-adapters)
+- [Contributing](#contributing)
+- [License](#license)
+
 ## How it works
 
 Each check (once per minute) considers the Wi-Fi healthy when the interface exists,
@@ -56,7 +85,7 @@ sudo ./install.sh
 
 The installer requires root. It autodetects the Wi-Fi interface, its kernel module and its USB
 ID and offers them as defaults (just press Enter to accept them). Then it lists the Wi-Fi networks
-saved in NetworkManager and asks which ones to watch — see
+saved in NetworkManager and asks which ones to watch and how to choose among them — see
 [Choosing the networks to watch](#choosing-the-networks-to-watch) below, it is the most
 important setting.
 
@@ -71,9 +100,11 @@ defaults.
 
 ## Choosing the networks to watch
 
-The watchdog reconnects to the networks listed in `NETWORKS`, trying them **one by one, in the
-order given**, and stops at the first one that works. Put your preferred network first, for
-example the 5 GHz band of your router and then its 2.4 GHz band as a fallback.
+The watchdog reconnects to the networks listed in `NETWORKS` and stops at the first one that
+works. By default (`SELECTION=priority`) it tries them **one by one, in the order given**. Put
+your preferred network first, for example the 5 GHz band of your router and then its 2.4 GHz
+band as a fallback. To let it choose the best one instead, see
+[Choose how the watchdog picks among them](#5-choose-how-the-watchdog-picks-among-them).
 
 ### 1. Make sure each network is saved in NetworkManager
 
@@ -135,6 +166,34 @@ NETWORKS="MyNetwork-5G,MyNetwork,Office"
 Changes take effect at the next check; nothing needs restarting. Check which networks are in use
 with `eduwifi-watchdog status`.
 
+### 5. Choose how the watchdog picks among them
+
+The `SELECTION` setting decides the order in which the networks of `NETWORKS` are tried:
+
+| `SELECTION`          | Behaviour |
+|----------------------|-----------|
+| `priority` (default) | Tries the networks in the order written in `NETWORKS`. |
+| `stable`             | Tries first the network with the **strongest signal** (better coverage), and pushes down the networks that have given trouble recently. |
+
+In `stable` mode, each time the watchdog has to reconnect, it scans the Wi-Fi, reads the signal of
+every network in `NETWORKS` and sorts them. Each network starts with its signal (0–100) and loses
+10 points for every recent problem in the last 24 hours: a failed reconnection counts 2 and a
+recovery the watchdog had to perform counts 1. Networks that are not in range go last, but are
+still tried. The chosen order is logged in the journal (`Level 1: stable order: …`).
+
+Set it in the configuration file or when installing:
+
+```sh
+SELECTION=stable
+```
+
+```sh
+sudo ./install.sh --selection stable
+```
+
+The history of problems is kept in `/run`, so it is cleared on reboot. Note that `stable` needs
+a Wi-Fi scan, which takes a few seconds more than `priority`.
+
 ## Configuration
 
 Settings live in `/etc/eduwifi-watchdog.conf` (see `eduwifi-watchdog.conf.example`):
@@ -143,6 +202,7 @@ Settings live in `/etc/eduwifi-watchdog.conf` (see `eduwifi-watchdog.conf.exampl
 |---------------------|----------|-------------------------------------------------------------------------|
 | `IFACE`             | `wlan0`  | Wi-Fi interface to monitor                                              |
 | `NETWORKS`          | (empty)  | NetworkManager profiles to retry, comma-separated, in priority order    |
+| `SELECTION`         | `priority` | `priority`: try `NETWORKS` in order; `stable`: best signal first, fewest recent drops (see [step 5](#5-choose-how-the-watchdog-picks-among-them)) |
 | `MODULE`            | (empty)  | Kernel module to reload at level 2 (empty skips the level)              |
 | `USB_ID`            | (empty)  | `vendor:product` of the USB adapter for level 3 (empty skips the level) |
 | `FAILS_NEEDED`      | `2`      | Consecutive failed checks before acting                                 |
@@ -161,7 +221,7 @@ command (a symlink in `/usr/local/bin`), so they can be used from anywhere.
 | `eduwifi-watchdog status`              | Wi-Fi state, whether the watchdog is active or paused, the timer, the settings and the last 10 events | no    |
 | `eduwifi-watchdog disconnect`          | Disconnects the Wi-Fi manually; the watchdog won't reconnect it                                       | no    |
 | `eduwifi-watchdog off`                 | Turns the Wi-Fi radio off; it stays off even after a reboot                                           | no    |
-| `eduwifi-watchdog on`                  | Turns the Wi-Fi on, re-enables autoconnect and connects to your networks in priority order            | no    |
+| `eduwifi-watchdog on`                  | Turns the Wi-Fi on, re-enables autoconnect and connects to your networks in the `SELECTION` order     | no    |
 | `eduwifi-watchdog gui [ACTION]`        | Desktop dialog used by the menu entry (see below); `ACTION` is `status`, `off`, `on` or `recover`     | no    |
 | `sudo eduwifi-watchdog test`           | Automatic recovery test (see below)                                                                   | yes   |
 | `sudo eduwifi-watchdog` (or `check`)   | The check the timer runs every minute                                                                 | yes   |

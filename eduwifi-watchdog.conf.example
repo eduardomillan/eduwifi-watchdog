@@ -7,6 +7,13 @@ IFACE=wlan0
 # Empty = let NetworkManager choose (nmcli device connect).
 NETWORKS="MyNetwork-5G,MyNetwork"
 
+# How to choose among NETWORKS when reconnecting:
+#   priority  try them in the order above (default)
+#   stable    try first the network with the strongest signal (coverage), pushing down
+#             those that failed or had to be recovered recently (fewer reconnections).
+#             Signal comes from a Wi-Fi scan, so this takes a few seconds more.
+SELECTION=priority
+
 # Kernel module to reload when reconnecting is not enough (empty = never reload).
 # Find it with: basename "$(readlink -f /sys/class/net/wlan0/device/driver/module)"
 MODULE=rtw88_8822bu
