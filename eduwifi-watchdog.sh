@@ -190,9 +190,11 @@ trim() {
 }
 
 # record_attempt ok|fail NETWORK: remembers connection attempts for the stable selection.
-# Only the last 24 hours are kept.
+# Only the last 24 hours are kept. Only root writes it (STATE_DIR belongs to root),
+# so commands run by a normal user, such as "on", just skip the history.
 record_attempt() {
     [ "$DRY_RUN" -eq 1 ] && return 0
+    [ "$(id -u)" -eq 0 ] || return 0
     mkdir -p "$STATE_DIR" 2>/dev/null
     local cutoff=$(( $(date +%s) - 86400 ))
     printf '%s\t%s\t%s\n' "$(date +%s)" "$2" "$1" >> "$STATE_DIR/reconnects"
